@@ -21,7 +21,7 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 - Tell the user the place that was searched, and pass on any note the tool returns about it.
 - The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress. To show a finished search again, use `get_ai_lead_search` if it is available; otherwise show the results from the earlier call.
 - Run one search at a time. Do not start a second search unless the user changes the city or the business type: an unsaved search is replaced and cannot be saved afterwards. If the first search has leads the user may still want, say so before starting another.
-- Show a short table: name, address, rating, website, phone, source. A missing field is unknown, not empty.
+- Show a short table: name, address, rating, website, phone. A missing field is unknown, not empty.
 
 ## 3. Save (uses credits)
 

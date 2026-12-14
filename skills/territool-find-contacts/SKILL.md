@@ -14,11 +14,11 @@ Call `add_contact` with the company id or company name and the contact's name, p
 ## Discover (costs no credits)
 
 1. The company must be saved. Find it with `search_companies`; typos are fine. If it is only a lead from a search, save it first (territool-find-leads).
-2. Call `find_contacts` with the company id, and optionally a position such as owner or sales, or a name. One call checks the primary data provider and then the backup lookup by itself. Do not ask before the backup lookup and do not stop after the primary provider.
-3. Show each candidate's name, title and source, using the source label the tool returns. Candidates found only by the backup lookup are unverified: say so. Flag any whose company or title looks wrong, and do not recommend those for unlocking.
+2. Call `find_contacts` with the company id, and optionally a position such as owner or sales, or a name. One call checks every TerriTool contact source; there is no second search to run. Results are prepared in the background and usually arrive as a batch of people.
+3. Show each candidate's name and title, exactly as the tool returns them. Flag any whose company or title looks wrong, and do not recommend those for unlocking.
 4. If the tool reports more pages of people than it showed, offer the next page and call `find_contacts` again with that `page` number.
 5. If the count is 0 and a position or name filter was used, run `find_contacts` once more without the filter and say the search was widened. If it is still 0, quote the message the tool returns and list any contacts already saved for that company.
-6. If the tool reports there are not enough credits, say the credit check blocked discovery. That does not mean there are no contacts. If the tool reports a provider error, say the lookup failed and offer to retry.
+6. If the tool reports there are not enough credits, say the credit check blocked discovery. That does not mean there are no contacts. If the tool reports an error, say the lookup failed and offer to retry.
 
 For many companies at once (a route, a list or a city), `find_contacts_bulk` gives counts only, up to 10 companies per page. A count of 0 there is not final, and some rows are flagged as needing a follow-up count: run `find_contacts` on each of those companies before saying there is nobody.
 
@@ -33,7 +33,7 @@ A `discovery_id` expires after 30 minutes and a preview's confirmation value aft
 
 ## Where the data comes from
 
-If the user asks where contact details come from: the primary source is a business-contact data provider, with a backup lookup of publicly available business information. The source of each result is labelled. If someone asks how a listed person can be removed, say that TerriTool support handles removal requests and removes the person from contact results.
+If the user asks where contact details come from: TerriTool gathers them from business-contact data providers, public company records and publicly available business web pages, all behind the one lookup. Results do not show which source each contact came from; the plugin's listing names the sources. If someone asks how a listed person can be removed, say that TerriTool support handles removal requests and removes the person from contact results.
 
 ## Next step
 
