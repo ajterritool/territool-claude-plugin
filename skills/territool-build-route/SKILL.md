@@ -32,7 +32,7 @@ Always call `view_route` first, so the route id and current stops are known. The
 
 For a new place that is not saved yet, call `add_company` with the name, the address or city, and the route id.
 
-Unless `company_order` is given, the route is optimized again. It is published and the route link is returned. More than 15 stops gives a warning but still saves.
+Unless `company_order` is given, the route is optimized again. It is published and the route link is returned. A long route may come back with a warning but still saves.
 
 ## Delete
 

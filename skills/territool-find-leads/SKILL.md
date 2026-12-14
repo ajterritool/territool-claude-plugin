@@ -5,7 +5,7 @@ description: "Finds and saves new business leads in a US city or ZIP with TerriT
 
 # TerriTool: find leads
 
-Follows TerriTool AI Find Leads: where, who, search, review on the map, save.
+Follows TerriTool AI Find Leads: where, who, search, review, save.
 
 ## 1. Collect only what is missing
 
@@ -16,8 +16,8 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 
 ## 2. Search (costs no credits)
 
-- Make one `find_ai_leads` call per request, with the place in `territories` and the business type in `sell_description`. For two business types, put both in `sell_description` so every lead lands on one map. Use the user's own words for the business type; do not expand them into a long description.
-- If the tool says the place is ambiguous or not found and returns options, show those options and ask which one. If it says a state alone was given, ask for a city or ZIP. Do not switch to a ZIP of your own choosing: a ZIP search covers only about 3 miles.
+- Make one `find_ai_leads` call per request, with the place in `territories` and the business type in `sell_description`. For two business types, put both in `sell_description` so every lead comes back in one search. Use the user's own words for the business type; do not expand them into a long description.
+- If the tool says the place is ambiguous or not found and returns options, show those options and ask which one. If it says a state alone was given, ask for a city or ZIP. Do not switch to a ZIP of your own choosing: a ZIP search covers a much smaller area than a city search.
 - Tell the user the place that was searched, and pass on any note the tool returns about it.
 - The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress. To show a finished search again, use `get_ai_lead_search` if it is available; otherwise show the results from the earlier call.
 - Run one search at a time. Do not start a second search unless the user changes the city or the business type: an unsaved search is replaced and cannot be saved afterwards. If the first search has leads the user may still want, say so before starting another.

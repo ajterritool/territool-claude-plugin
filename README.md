@@ -8,7 +8,7 @@ Version 2.0.0. For individual field sales reps, working their own accounts.
 
 ## What you can do
 
-- **Find leads.** Name a US city or ZIP and a type of business. TerriTool AI Find Leads returns matching businesses on a map, and you choose which to save.
+- **Find leads.** Name a US city or ZIP and a type of business. TerriTool AI Find Leads returns the matching businesses, and you choose which to save.
 - **Find contacts.** For any saved company, discover the owner, manager or buyer, then unlock the email and phone of the people you pick.
 - **Build the route.** Turn saved companies or a list into a published route using TerriTool's patented route optimization, then drive it stop by stop.
 - **Keep lists.** Group saved companies into lists, and add to, trim or rename them.
@@ -19,7 +19,7 @@ The plugin ships seven skills, one for each of these jobs plus a first-run check
 
 ## What it costs
 
-You need an active TerriTool subscription. Saving a lead and unlocking a contact use the credits already included in your TerriTool plan. Before either happens, Claude shows a preview with the names and the exact cost, and proceeds only after you say yes. Searching, viewing, routing and logging do not use credits. The plugin never takes payment details; plans and top-ups are managed in the TerriTool app.
+You need an active TerriTool account, on a trial or a paid plan. Saving a lead and unlocking a contact use the credits already included in your TerriTool plan. Before either happens, Claude shows a preview with the names and the exact cost, and proceeds only after you say yes. Searching, viewing, routing and logging do not use credits. The plugin never takes payment details; plans and top-ups are managed in the TerriTool app.
 
 ## What the plugin contains and where data goes
 
@@ -37,7 +37,7 @@ The contact tools return business contact details (name, job title, work email, 
 
 ## Requirements
 
-- An active TerriTool subscription: https://www.territool.com
+- An active TerriTool account, on a trial or a paid plan: https://www.territool.com
 - A TerriTool login. Sign in with your own TerriTool account when Claude asks.
 - Lead searches cover US cities and ZIP codes.
 

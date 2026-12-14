@@ -20,7 +20,7 @@ Call `add_contact` with the company id or company name and the contact's name, p
 5. If the count is 0 and a position or name filter was used, run `find_contacts` once more without the filter and say the search was widened. If it is still 0, quote the message the tool returns and list any contacts already saved for that company.
 6. If the tool reports there are not enough credits, say the credit check blocked discovery and show the link for buying more credits if the tool returned one. That does not mean there are no contacts. If the tool reports an error, say the lookup failed and offer to retry.
 
-For many companies at once (a route, a list or a city), `find_contacts_bulk` gives counts only, up to 10 companies per page. A count of 0 there is not final, and some rows are flagged as needing a follow-up count: run `find_contacts` on each of those companies before saying there is nobody.
+For many companies at once (a route, a list or a city), `find_contacts_bulk` gives counts only, a page of companies at a time. A count of 0 there is not final, and some rows are flagged as needing a follow-up count: run `find_contacts` on each of those companies before saying there is nobody.
 
 ## Unlock (uses credits)
 
@@ -29,7 +29,7 @@ For many companies at once (a route, a list or a city), `find_contacts_bulk` giv
 3. After an explicit yes to those contacts and that cost, repeat the same selection with `confirm_all` set to true, the confirmation value the preview returned and a new retry value that you generate. If the outcome is uncertain, retry with the same retry value and the same arguments; never generate a new one for a retry.
 4. Check `get_contact_purchase_status` with the job id until it is done. Confirm the job reports success before saying anything was saved, then report exactly how many contacts were saved. If it did not succeed, say so.
 
-A `discovery_id` expires after 30 minutes and a preview's confirmation value after 15 minutes. If either has expired, discover again.
+A `discovery_id` and a preview's confirmation value both expire after a short time. If the tool says either has expired, discover again.
 
 ## Where the data comes from
 
