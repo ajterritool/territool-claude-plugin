@@ -2,7 +2,7 @@
   "name": "territool-field-sales",
   "displayName": "TerriTool",
   "version": "2.0.0",
-  "description": "Find leads, find decision-maker contacts and build optimized routes in TerriTool, from a Claude chat. For outside sales reps in the US working their own accounts. Any action that uses TerriTool credits shows a preview with the exact cost and waits for a yes.",
+  "description": "Find more local leads in the US than any other field sales AI app, unlock the decision-maker at each one, and build the route with TerriTool's patented route optimization.",
   "author": {
     "name": "TerriTool",
     "url": "https://www.territool.com"
