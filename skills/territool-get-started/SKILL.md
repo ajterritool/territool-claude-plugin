@@ -30,7 +30,7 @@ Keep it to one short message that uses their real plan and credit balance. Lead 
 
 - Searching for leads and discovering who works at a company cost no credits. Saving a lead and unlocking a contact do.
 - Before anything that uses credits, call `get_credits` and quote the exact cost from the preview. Do not quote a cost from memory.
-- If a preview costs more than the credit balance, or a tool reports there are not enough credits: say how much is needed and how much is available, tell the user to top up in the TerriTool app, and offer a smaller selection that fits. Never say there are no results when the credit check is what blocked them.
+- If a preview costs more than the credit balance, or a tool reports there are not enough credits: say how much is needed and how much is available, and offer a smaller selection that fits. If the tool's message includes a link for buying more credits, show that link exactly as returned; if it does not, tell the user to top up in the TerriTool app. Buying credits is always done by the user in TerriTool, never from the chat, and only mention it when credits have actually run short. Never say there are no results when the credit check is what blocked them.
 
 ## Rules for every TerriTool skill
 

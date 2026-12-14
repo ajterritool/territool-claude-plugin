@@ -29,6 +29,6 @@ Call `create_route` with the saved company ids, using the start, end and name al
 
 ## 5. Wrap up
 
-Give one summary: leads found, leads saved, contacts unlocked, credits used and remaining, and the route name with its link. If credits ran short at any step, stop there, say what is left to do, and tell the user to top up in the TerriTool app.
+Give one summary: leads found, leads saved, contacts unlocked, credits used and remaining, and the route name with its link. If credits ran short at any step, stop there, say what is left to do, and show the link for buying more credits if the tool returned one; otherwise tell the user to top up in the TerriTool app.
 
 Never skip a preview to go faster, and never spend credits the user did not approve.

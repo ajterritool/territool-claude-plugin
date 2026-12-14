@@ -18,7 +18,7 @@ Call `add_contact` with the company id or company name and the contact's name, p
 3. Show each candidate's name and title, exactly as the tool returns them. Flag any whose company or title looks wrong, and do not recommend those for unlocking.
 4. If the tool reports more pages of people than it showed, offer the next page and call `find_contacts` again with that `page` number.
 5. If the count is 0 and a position or name filter was used, run `find_contacts` once more without the filter and say the search was widened. If it is still 0, quote the message the tool returns and list any contacts already saved for that company.
-6. If the tool reports there are not enough credits, say the credit check blocked discovery. That does not mean there are no contacts. If the tool reports an error, say the lookup failed and offer to retry.
+6. If the tool reports there are not enough credits, say the credit check blocked discovery and show the link for buying more credits if the tool returned one. That does not mean there are no contacts. If the tool reports an error, say the lookup failed and offer to retry.
 
 For many companies at once (a route, a list or a city), `find_contacts_bulk` gives counts only, up to 10 companies per page. A count of 0 there is not final, and some rows are flagged as needing a follow-up count: run `find_contacts` on each of those companies before saying there is nobody.
 
