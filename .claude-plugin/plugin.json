@@ -2,7 +2,7 @@
   "name": "territool-field-sales",
   "displayName": "TerriTool",
   "version": "2.0.0",
-  "description": "Work your TerriTool territory from Claude. Outside sales reps in the US can find new business leads in a city or ZIP, find decision-maker contacts at saved companies, build and drive optimized routes, keep lists, and log visits, calls and notes. Covers the signed-in rep's own accounts. Every action that uses TerriTool credits shows a preview with the exact cost and waits for a yes. Contact details come from business data providers and publicly available business information, held on a legitimate-interests basis; a listed person can ask TerriTool support to be removed.",
+  "description": "Find leads, find decision-maker contacts and build optimized routes in TerriTool, from a Claude chat. For outside sales reps in the US working their own accounts. Any action that uses TerriTool credits shows a preview with the exact cost and waits for a yes.",
   "author": {
     "name": "TerriTool",
     "url": "https://www.territool.com"
