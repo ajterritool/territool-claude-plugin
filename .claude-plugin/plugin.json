@@ -1,0 +1,28 @@
+{
+  "name": "territool",
+  "displayName": "TerriTool",
+  "version": "2.0.0",
+  "description": "Work your TerriTool territory from Claude. Outside sales reps in the US can find new business leads in a city or ZIP, find decision-maker contacts at saved companies, build and drive optimized routes, keep lists, and log visits, calls and notes. Covers the signed-in rep's own accounts. Every action that uses TerriTool credits shows a preview with the exact cost and waits for a yes. Contact details come from business data providers and publicly available business information, held on a legitimate-interests basis; a listed person can ask TerriTool support to be removed.",
+  "author": {
+    "name": "TerriTool",
+    "url": "https://www.territool.com"
+  },
+  "homepage": "https://app.territool.com/claude-plugin/",
+  "repository": "https://github.com/ajterritool/territool-claude-plugin",
+  "license": "LicenseRef-TerriTool-Terms",
+  "documentationUrl": "https://app.territool.com/claude-plugin/",
+  "supportUrl": "https://www.territool.com/faq",
+  "privacyPolicyUrl": "https://app.territool.com/claude-plugin/privacy/",
+  "termsOfServiceUrl": "https://app.territool.com/claude-plugin/terms/",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "sales",
+    "field-sales",
+    "outside-sales",
+    "leads",
+    "contacts",
+    "routes",
+    "territory",
+    "prospecting"
+  ]
+}
