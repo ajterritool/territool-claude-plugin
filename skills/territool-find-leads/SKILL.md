@@ -21,7 +21,7 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 - Tell the user the place that was searched, and pass on any note the tool returns about it.
 - The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress. To show a finished search again, use `get_ai_lead_search` if it is available; otherwise show the results from the earlier call.
 - Run one search at a time. Do not start a second search unless the user changes the city or the business type: an unsaved search is replaced and cannot be saved afterwards. If the first search has leads the user may still want, say so before starting another.
-- Show a short table: name, address, rating, website, phone. A missing field is unknown, not empty.
+- Show a short table: name, address, rating, website, phone. When `summary_status` or `fit_status` is `ready`, also show What they sell, Why a good fit, and the match score (High, Medium, or Low). When a status is `pending`, say pending. Missing fields are unknown, not empty. Viewing these fields uses no credits.
 
 ## 3. Save (uses credits)
 
@@ -33,6 +33,8 @@ Only when the user asks to save:
 4. Read back the saved leads, then call `search_companies` to confirm they are in the rep's accounts.
 
 Never use `add_company` for search results. That tool is for a place the rep walked into.
+
+If `save_ai_leads` (or `buy_contacts`) fails for lack of credits, say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link — only the API message and the two counts. Offer a smaller selection that fits the balance. `find_ai_leads` and `find_contacts` do not fail for credits.
 
 ## 4. Offer the next step
 

@@ -26,11 +26,12 @@ Keep it to one short message that uses their real plan and credit balance. Lead 
 - **Log the day and look up accounts**: "I just visited Smile Dental, they want a demo Friday" or "Show my accounts in 94501" (territool-log-activity)
 - **All of it at once**: "Find 15 gyms in Tempe, AZ, get the owners and route me" (territool-prospect)
 
+Finding leads and discovering contacts cost no credits. Saving a lead costs 1 credit. Unlocking a contact costs 2 credits (FullEnrich) or 1 credit (Claude). Nothing is charged without a preview and a yes.
+
 ## 3. Credits
 
-- Searching for leads and discovering who works at a company cost no credits. Saving a lead and unlocking a contact do.
 - Before anything that uses credits, call `get_credits` and quote the exact cost from the preview. Do not quote a cost from memory.
-- If a preview costs more than the credit balance, or a tool reports there are not enough credits: say how much is needed and how much is available, and offer a smaller selection that fits. If the tool's message includes a link for buying more credits, show that link exactly as returned; if it does not, tell the user to top up in the TerriTool app. Buying credits is always done by the user in TerriTool, never from the chat, and only mention it when credits have actually run short. Never say there are no results when the credit check is what blocked them.
+- If `save_ai_leads` or `buy_contacts` fails for lack of credits, say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link — only the API message and the two counts. Offer a smaller selection that fits the balance. Buying credits is always done by the user in TerriTool, never from the chat, and only mention it when credits have actually run short. `find_ai_leads` and `find_contacts` do not fail for credits.
 
 ## Rules for every TerriTool skill
 
