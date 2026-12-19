@@ -7,13 +7,13 @@
     "name": "TerriTool",
     "url": "https://www.territool.com"
   },
-  "homepage": "https://app.territool.com/claude-plugin/",
+  "homepage": "https://www.territool.com/claude-plugin",
   "repository": "https://github.com/ajterritool/territool-claude-plugin",
   "license": "LicenseRef-TerriTool-Terms",
-  "documentationUrl": "https://app.territool.com/claude-plugin/",
+  "documentationUrl": "https://www.territool.com/claude-plugin",
   "supportUrl": "https://www.territool.com/faq",
-  "privacyPolicyUrl": "https://app.territool.com/claude-plugin/privacy/",
-  "termsOfServiceUrl": "https://app.territool.com/claude-plugin/terms/",
+  "privacyPolicyUrl": "https://www.territool.com/claude-plugin/privacy",
+  "termsOfServiceUrl": "https://www.territool.com/claude-plugin/terms",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "sales",

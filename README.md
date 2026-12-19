@@ -33,7 +33,7 @@ The contact tools return business contact details (name, job title, work email, 
 
 - **Sources.** TerriTool finds contacts through its own waterfall, which checks several sources behind a single request: FullEnrich, Apollo, Data Axle and Cognism, which are business-contact data providers, and OpenCorporates, a database of public company register records. When those have no match, TerriTool runs an AI-assisted lookup of publicly available business information. TerriTool keeps an internal record of which source supplied each contact. Contacts a user enters by hand come from that user.
 - **Legal basis.** TerriTool holds and returns these details on the basis of legitimate interests in business-to-business sales communication. Only professional contact details are returned. Where a law requires consent before contacting someone, the TerriTool customer making the contact is responsible for obtaining it.
-- **Removal (opt-out).** Anyone listed can ask to have their details removed, or object to their use, by emailing support@territool.com with the subject "Remove my contact details". TerriTool removes the person from contact results and from saved accounts within 48 business hours and passes the request to its data providers. The full notice is at https://app.territool.com/claude-plugin/contact-data/
+- **Removal (opt-out).** Anyone listed can ask to have their details removed, or object to their use, by emailing support@territool.com with the subject "Remove my contact details". TerriTool removes the person from contact results and from saved accounts within 48 business hours and passes the request to its data providers. The full notice is at https://www.territool.com/claude-plugin/contact-data
 
 ## Requirements
 
@@ -43,7 +43,7 @@ The contact tools return business contact details (name, job title, work email, 
 
 ## Help and policies
 
-- Guide: https://app.territool.com/claude-plugin/
+- Guide: https://www.territool.com/claude-plugin
 - Support: https://www.territool.com/faq or support@territool.com
-- Privacy policy: https://app.territool.com/claude-plugin/privacy/
-- Terms of service: https://app.territool.com/claude-plugin/terms/
+- Privacy policy: https://www.territool.com/claude-plugin/privacy
+- Terms of service: https://www.territool.com/claude-plugin/terms
