@@ -14,7 +14,7 @@ Call `add_contact` with the company id or company name and the contact's name, p
 ## Discover (costs no credits)
 
 1. The company must be saved. Find it with `search_companies`; typos are fine. If it is only a lead from a search, save it first (territool-find-leads).
-2. Call `find_contacts` with the company id, and optionally a position such as owner or sales, or a name. One call checks every TerriTool contact source and returns one merged list; there is no second search to run. Do not show a source, primary, or secondary label on any contact.
+2. Call `find_contacts` with the company id, and optionally a position such as owner or sales, or a name. One call checks every TerriTool contact source and returns one list; there is no second search to run. Do not show any source label on a contact.
 3. Show each candidate's name and title, exactly as the tool returns them. Flag any whose company or title looks wrong, and do not recommend those for unlocking.
 4. If the tool reports more pages of people than it showed, offer the next page and call `find_contacts` again with that `page` number.
 5. If the count is 0 and a position or name filter was used, run `find_contacts` once more without the filter and say the search was widened. If it is still 0, quote the message the tool returns and list any contacts already saved for that company. If the tool reports an error, say the lookup failed and offer to retry. Discovery does not fail for lack of credits.
@@ -24,13 +24,13 @@ For many companies at once (a route, a list or a city), `find_contacts_bulk` giv
 ## Unlock (uses credits)
 
 1. Call `get_credits`.
-2. Call `buy_contacts` with the company id, the `discovery_id` and the chosen `contact_ids`. This first call is a preview: show the names and the total cost, then wait. A preview is not approval. Cost is 2 credits per FullEnrich contact and 1 credit per Claude contact (shown as `cost_credits` / total — not as a source label).
+2. Call `buy_contacts` with the company id, the `discovery_id` and the chosen `contact_ids`. This first call is a preview: show the names, each contact's cost and the total exactly as the preview returns them, then wait. A preview is not approval.
 3. After an explicit yes to those contacts and that cost, repeat the same selection with `confirm_all` set to true, the confirmation value the preview returned and a new retry value that you generate. If the outcome is uncertain, retry with the same retry value and the same arguments; never generate a new one for a retry.
 4. Check `get_contact_purchase_status` with the job id until it is done. Confirm the job reports success before saying anything was saved, then report exactly how many contacts were saved. If it did not succeed, say so.
 
 A `discovery_id` and a preview's confirmation value both expire after a short time. If the tool says either has expired, discover again.
 
-If `buy_contacts` (or `save_ai_leads`) fails for lack of credits, say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link — only the API message and the two counts. Offer a smaller selection that fits the balance. `find_ai_leads` and `find_contacts` do not fail for credits.
+If `save_ai_leads` or `buy_contacts` reports there are not enough credits, pass on the tool's message with the credits needed and the credits available. If the tool returned a billing link, show it exactly as returned; if it returned none, give only the message and the two counts. Offer a smaller selection that fits. Buying credits is done by the user in TerriTool, never from the chat. Searching for leads and discovering contacts never fail for credits.
 
 ## Where the data comes from
 

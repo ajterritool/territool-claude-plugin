@@ -19,9 +19,9 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 - Make one `find_ai_leads` call per request, with the place in `territories` and the business type in `sell_description`. For two business types, put both in `sell_description` so every lead comes back in one search. Use the user's own words for the business type; do not expand them into a long description.
 - If the tool says the place is ambiguous or not found and returns options, show those options and ask which one. If it says a state alone was given, ask for a city or ZIP. Do not switch to a ZIP of your own choosing: a ZIP search covers a much smaller area than a city search.
 - Tell the user the place that was searched, and pass on any note the tool returns about it.
-- The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress. To show a finished search again, use `get_ai_lead_search` if it is available; otherwise show the results from the earlier call.
+- The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress.
 - Run one search at a time. Do not start a second search unless the user changes the city or the business type: an unsaved search is replaced and cannot be saved afterwards. If the first search has leads the user may still want, say so before starting another.
-- Show a short table: name, address, rating, website, phone. When `summary_status` or `fit_status` is `ready`, also show What they sell, Why a good fit, and the match score (High, Medium, or Low). When a status is `pending`, say pending. Missing fields are unknown, not empty. Viewing these fields uses no credits.
+- Show a short table with five columns: name, address, phone, website, rating. A missing field is unknown, not empty. Then ask whether the user wants What they sell, Why a good fit and the match score added to the same list, and stop. Only after a yes, call `get_ai_lead_search` and show the same leads with those three added. If the tool says the summaries are still in progress, call it again and refresh the table. This uses no credits, and saving does not have to wait for it.
 
 ## 3. Save (uses credits)
 
@@ -34,7 +34,7 @@ Only when the user asks to save:
 
 Never use `add_company` for search results. That tool is for a place the rep walked into.
 
-If `save_ai_leads` (or `buy_contacts`) fails for lack of credits, say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link — only the API message and the two counts. Offer a smaller selection that fits the balance. `find_ai_leads` and `find_contacts` do not fail for credits.
+If `save_ai_leads` or `buy_contacts` reports there are not enough credits, pass on the tool's message with the credits needed and the credits available. If the tool returned a billing link, show it exactly as returned; if it returned none, give only the message and the two counts. Offer a smaller selection that fits. Buying credits is done by the user in TerriTool, never from the chat. Searching for leads and discovering contacts never fail for credits.
 
 ## 4. Offer the next step
 

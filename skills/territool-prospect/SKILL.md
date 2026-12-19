@@ -13,7 +13,7 @@ Ask in a single message for whatever is missing: US city and state or ZIP, type 
 
 ## 1. Find leads (territool-find-leads)
 
-Call `find_ai_leads` once. Show the table (including What they sell, Why a good fit, and High/Medium/Low when ready; say pending when not). Stop here if they only wanted to look.
+Call `find_ai_leads` once. Show the five-column table, then offer What they sell, Why a good fit and the match score as territool-find-leads describes. Stop here if they only wanted to look.
 
 ## 2. Save (uses credits)
 
@@ -21,7 +21,7 @@ Call `get_credits`, then a `save_ai_leads` preview for the chosen leads. Show th
 
 ## 3. Find contacts (territool-find-contacts)
 
-For the saved companies the user names, or a handful if they named none, call `find_contacts` with their job-title filter. One call returns the full merged list with no source labels. Show the candidates for each company. Then show one `buy_contacts` preview per company, with the total cost across all of them. Unlock only after a yes, then check `get_contact_purchase_status` until it is done.
+For the saved companies the user names, or a handful if they named none, call `find_contacts` with their job-title filter. Show the candidates for each company. Then show one `buy_contacts` preview per company, with the total cost across all of them. Unlock only after a yes, then check `get_contact_purchase_status` until it is done.
 
 ## 4. Build the route (territool-build-route)
 
@@ -29,6 +29,6 @@ Call `create_route` with the saved company ids, using the start, end and name al
 
 ## 5. Wrap up
 
-Give one summary: leads found, leads saved, contacts unlocked, credits used and remaining, and the route name with its link. If `save_ai_leads` or `buy_contacts` fails for lack of credits, stop there and say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link. Say what is left to do. `find_ai_leads` and `find_contacts` do not fail for credits.
+Give one summary: leads found, leads saved, contacts unlocked, credits used and remaining, and the route name with its link. If credits ran short at any step, stop there, say what is left to do, and pass on the tool's message, the two credit counts and the billing link if the tool returned one.
 
 Never skip a preview to go faster, and never spend credits the user did not approve.

@@ -26,12 +26,12 @@ Keep it to one short message that uses their real plan and credit balance. Lead 
 - **Log the day and look up accounts**: "I just visited Smile Dental, they want a demo Friday" or "Show my accounts in 94501" (territool-log-activity)
 - **All of it at once**: "Find 15 gyms in Tempe, AZ, get the owners and route me" (territool-prospect)
 
-Finding leads and discovering contacts cost no credits. Saving a lead costs 1 credit. Unlocking a contact costs 2 credits (FullEnrich) or 1 credit (Claude). Nothing is charged without a preview and a yes.
+Finding leads and discovering contacts cost no credits. Saving a lead and unlocking a contact do, and the preview shows the exact cost. Nothing is charged without a preview and a yes.
 
 ## 3. Credits
 
 - Before anything that uses credits, call `get_credits` and quote the exact cost from the preview. Do not quote a cost from memory.
-- If `save_ai_leads` or `buy_contacts` fails for lack of credits, say the API `message`, `credits_needed`, and `credits_available`. No subscription: also give `billing_url` (`/subscription/upgrade`). Short on credits: also give `billing_url` (`/subscription/credits-addon`). Same link if they subscribed on iOS. Business Sales Agent or a manager: no link — only the API message and the two counts. Offer a smaller selection that fits the balance. Buying credits is always done by the user in TerriTool, never from the chat, and only mention it when credits have actually run short. `find_ai_leads` and `find_contacts` do not fail for credits.
+- If `save_ai_leads` or `buy_contacts` reports there are not enough credits, pass on the tool's message with the credits needed and the credits available. If the tool returned a billing link, show it exactly as returned; if it returned none, give only the message and the two counts. Offer a smaller selection that fits. Buying credits is done by the user in TerriTool, never from the chat. Searching for leads and discovering contacts never fail for credits. Only mention buying credits when credits have actually run short.
 
 ## Rules for every TerriTool skill
 
