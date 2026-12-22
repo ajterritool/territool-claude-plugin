@@ -22,7 +22,7 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 - If the tool says the search is still in progress, call `resume_ai_lead_search` with the same `search_id` until it is complete. Do not start the search again.
 - Run one search per request. Do not start another unless the user changes the city or the business type. Earlier searches stay available, so keep each `search_id` and use it when the user wants to save from that list.
 - The list can include businesses the user asked to leave out, such as chains. Say so if you see any, and offer the match score, which ranks them lower.
-- Show a short table with five columns: name, address, phone, website, rating. A missing field is unknown, not empty. Then ask whether the user wants What they sell, Why a good fit and the match score added to the same list, and stop. Only after a yes, call `get_ai_lead_search` and show the same leads with those three added. If the tool says the summaries are still in progress, call it again and refresh the table. This uses no credits, and saving does not have to wait for it.
+- Show every lead the search returned in one table with five columns: name, address, phone, website, rating. Do not shorten the table or show only the top results, and say how many leads there are. A missing field is unknown, not empty. Then ask whether the user wants What they sell, Why a good fit and the match score added to the same list, and stop. Only after a yes, call `get_ai_lead_search` and show the same leads with those three added. If the tool says the summaries are still in progress, call it again and refresh the table. This uses no credits, and saving does not have to wait for it.
 
 ## 3. Save (uses credits)
 
