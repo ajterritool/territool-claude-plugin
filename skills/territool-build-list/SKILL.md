@@ -10,11 +10,11 @@ Follows TerriTool Lists. A list holds saved companies only. Editing or deleting 
 ## Show
 
 - All lists: `view_lists`. It returns ids, titles, and company and contact counts.
-- One list: `view_list` with its name (partial or misspelled is fine) or its id.
+- One list: `view_list` with its name (part of the name is fine) or its id. If the tool returns closest matches instead of a list, show them and ask which one.
 
 ## Create
 
-1. Find the companies with `search_companies` by city, ZIP or name. Leads from a search that are not saved yet must be saved first (territool-find-leads).
+1. Find the companies with `search_companies` by city, ZIP or name. A city search can also match a street with that name in another city, so check the city shown on each row. Leads from a search that are not saved yet must be saved first (territool-find-leads).
 2. Ask for a list name only if the user did not give one. If they skip it, generate a short name such as "Austin dentists Dec".
 3. Call `create_list` with the name and the company ids, separated by commas. Read back the name and the count.
 

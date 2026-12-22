@@ -17,10 +17,11 @@ If the user already gave these, do not ask again. Do not pass a radius or anothe
 ## 2. Search (costs no credits)
 
 - Make one `find_ai_leads` call per request, with the place in `territories` and the business type in `sell_description`. For two business types, put both in `sell_description` so every lead comes back in one search. Use the user's own words for the business type; do not expand them into a long description.
-- If the tool says the place is ambiguous or not found and returns options, show those options and ask which one. If it says a state alone was given, ask for a city or ZIP. Do not switch to a ZIP of your own choosing: a ZIP search covers a much smaller area than a city search.
+- If the tool says the place is ambiguous or not found and returns options, show those options and ask which one. If it says a state alone was given, ask for a city or ZIP. If it says the place is outside the United States, say that TerriTool searches US cities and ZIP codes only. Do not switch to a ZIP of your own choosing: a ZIP search covers a much smaller area than a city search.
 - Tell the user the place that was searched, and pass on any note the tool returns about it.
-- The companies come back in the same call. Call `resume_ai_lead_search` only while the search is still in progress.
-- Run one search at a time. Do not start a second search unless the user changes the city or the business type: an unsaved search is replaced and cannot be saved afterwards. If the first search has leads the user may still want, say so before starting another.
+- If the tool says the search is still in progress, call `resume_ai_lead_search` with the same `search_id` until it is complete. Do not start the search again.
+- Run one search per request. Do not start another unless the user changes the city or the business type. Earlier searches stay available, so keep each `search_id` and use it when the user wants to save from that list.
+- The list can include businesses the user asked to leave out, such as chains. Say so if you see any, and offer the match score, which ranks them lower.
 - Show a short table with five columns: name, address, phone, website, rating. A missing field is unknown, not empty. Then ask whether the user wants What they sell, Why a good fit and the match score added to the same list, and stop. Only after a yes, call `get_ai_lead_search` and show the same leads with those three added. If the tool says the summaries are still in progress, call it again and refresh the table. This uses no credits, and saving does not have to wait for it.
 
 ## 3. Save (uses credits)

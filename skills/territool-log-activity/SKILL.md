@@ -9,7 +9,7 @@ Follows the TerriTool company page: details, activities, notes, status and conta
 
 ## Saved accounts
 
-- Accounts in a city or ZIP, or by name: `search_companies`. Typos are fine. These are companies the rep has already saved, not new leads; for new leads use territool-find-leads.
+- Accounts in a city or ZIP, or by name: `search_companies`. Typos are fine. A city search can also match a street with that name in another city, so check the city shown on each row. These are companies the rep has already saved, not new leads; for new leads use territool-find-leads.
 - One company's details, such as hours, website, phone and address: `view_company` with its name or id.
 - Only build a route from saved accounts if the user asks for one.
 
@@ -23,7 +23,7 @@ For everything below, find the company first with `search_companies` or `view_co
 
 ## Visits on a route
 
-When the rep says they were there, call `mark_visited` with the company id and the route id. Take the route id from `get_active_route`, or from `view_route` or `view_routes` if that tool is not available. Then offer to log what happened as a Visit activity.
+When the rep says they were there, call `mark_visited` with the company id and the route id. Take the route id from `get_active_route`. If it says there is no active route, or the tool is not available, use `view_routes` and ask which route. Then offer to log what happened as a Visit activity.
 
 ## Notes
 

@@ -26,7 +26,7 @@ For many companies at once (a route, a list or a city), `find_contacts_bulk` giv
 1. Call `get_credits`.
 2. Call `buy_contacts` with the company id, the `discovery_id` and the chosen `contact_ids`. This first call is a preview: show the names, each contact's cost and the total exactly as the preview returns them, then wait. A preview is not approval.
 3. After an explicit yes to those contacts and that cost, repeat the same selection with `confirm_all` set to true, the confirmation value the preview returned and a new retry value that you generate. If the outcome is uncertain, retry with the same retry value and the same arguments; never generate a new one for a retry.
-4. Check `get_contact_purchase_status` with the job id until it is done. Confirm the job reports success before saying anything was saved, then report exactly how many contacts were saved. If it did not succeed, say so.
+4. Check `get_contact_purchase_status` with the job id until it is done. This can take a minute or more; say it is still running and do not report a partial count as final. Confirm the job reports success before saying anything was saved, then report exactly how many contacts were saved. If it did not succeed, say so.
 
 A `discovery_id` and a preview's confirmation value both expire after a short time. If the tool says either has expired, discover again.
 

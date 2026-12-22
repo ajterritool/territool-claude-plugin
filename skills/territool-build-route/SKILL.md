@@ -9,8 +9,8 @@ Follows TerriTool Routes: pick saved companies, optimize, publish, drive. Every 
 
 ## Show
 
-- All routes: `view_routes`. One route: `view_route` with its name (partial or misspelled is fine) or its id.
-- Today's route: `get_active_route`. If that tool is not available, call `view_routes` and ask which route they are driving.
+- All routes: `view_routes`. One route: `view_route` with its name (part of the name is fine) or its id. If the tool returns closest matches instead of a route, show them and ask which one.
+- Today's route: `get_active_route`. If it says there is no active route, or the tool is not available, call `view_routes` and ask which route they are driving.
 - Next stop while driving: `next_waypoint`. It accepts an optional latitude and longitude.
 
 ## Create (only when asked)
@@ -33,6 +33,8 @@ Always call `view_route` first, so the route id and current stops are known. The
 For a new place that is not saved yet, call `add_company` with the name, the address or city, and the route id.
 
 Unless `company_order` is given, the route is optimized again. It is published and the route link is returned. A long route may come back with a warning but still saves.
+
+After every update, call `view_route` again and read back the stop order it shows, not the order in the update's reply. If the user asked for a new start or end and `view_route` shows it did not change, set it with `company_order`: the full list of stops with that company moved to first or last, and say the order was set by hand.
 
 ## Delete
 
