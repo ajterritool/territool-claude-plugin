@@ -2,7 +2,7 @@
   "name": "territool-field-sales",
   "displayName": "TerriTool",
   "version": "2.0.0",
-  "description": "Find local leads across the US, find contacts, and build a sales route with TerriTool's patented route optimization, all from a Claude chat.",
+  "description": "Find local leads and contacts across the US and build a sales plan with TerriTool's patented route optimization.",
   "author": {
     "name": "TerriTool",
     "url": "https://www.territool.com"
