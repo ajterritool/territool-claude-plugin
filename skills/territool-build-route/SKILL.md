@@ -1,6 +1,6 @@
 ---
 name: territool-build-route
-description: "Builds, shows, updates, reorders and deletes optimized TerriTool driving routes, and drives them stop by stop. Use for route me through these, plan my day, add a company to my route, remove a stop, what is my next stop, or turning a list into a route."
+description: "Builds, shows, updates, reorders and deletes optimized TerriTool driving routes, and drives them stop by stop. Use for route me through these, plan my day, add a company to my route, remove a stop, delete a route, what is my next stop, or turning a list into a route."
 ---
 
 # TerriTool: build and update routes

@@ -1,6 +1,6 @@
 ---
 name: territool-find-leads
-description: "Finds and saves new business leads in a US city or ZIP with TerriTool AI Find Leads. Use for prospecting, lead lists, requests such as find me restaurants, dentists or gyms in a named city, target-account searches, or saving leads from a search into the rep's TerriTool accounts."
+description: "Finds businesses of any type in a US city or ZIP with TerriTool AI Find Leads and saves them as leads. Use whenever the user asks to find, look for or list businesses in a named place, such as find coffee shops in Alameda, CA, find dentists in Springfield or find roofers in Montana, even when they do not say leads or prospects. Also use for prospecting, lead lists, target-account searches, or saving leads from a search into the rep's TerriTool accounts."
 ---
 
 # TerriTool: find leads
